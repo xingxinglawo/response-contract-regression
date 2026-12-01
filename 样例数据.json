@@ -1,0 +1,81 @@
+{
+  "contracts": {
+    "viewer": {
+      "allow": [
+        "items[].id",
+        "items[].title",
+        "summary.count"
+      ],
+      "require": [
+        "items[].id",
+        "summary.count"
+      ]
+    },
+    "editor": {
+      "allow": [
+        "items[].id",
+        "items[].title",
+        "items[].flag",
+        "summary.count"
+      ],
+      "require": [
+        "summary.count"
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "viewer_reference",
+      "role": "viewer",
+      "json": {
+        "items": [
+          {
+            "id": "X1",
+            "title": "Demo"
+          }
+        ],
+        "summary": {
+          "count": 1
+        }
+      }
+    },
+    {
+      "name": "viewer_followup",
+      "role": "viewer",
+      "json": {
+        "items": [
+          {
+            "id": "X1"
+          },
+          {
+            "title": "Demo",
+            "flag": "SYNTHETIC"
+          }
+        ],
+        "summary": {}
+      }
+    },
+    {
+      "name": "editor_reference",
+      "role": "editor",
+      "json": {
+        "items": [
+          {
+            "id": "X1",
+            "flag": "SYNTHETIC"
+          }
+        ],
+        "summary": {
+          "count": 1
+        }
+      }
+    },
+    {
+      "name": "unclassified",
+      "role": "experimental",
+      "json": {
+        "items": []
+      }
+    }
+  ]
+}
